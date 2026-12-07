@@ -89,7 +89,7 @@
     "@types/jest": "^30.0.0",
     "@types/node": "^26.6.6",
     "@types/sanitize-html": "^2.16.2",
-    "baseline-browser-mapping": "^2.11.30",
+    "baseline-browser-mapping": "^2.11.41",
     "buffer": "^6.0.3",
     "entities": "^8.1.0",
     "husky": "^9.1.7",
