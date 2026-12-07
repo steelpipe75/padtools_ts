@@ -1,0 +1,21 @@
+# Enforce LF line endings for source, config, and documentation files
+# so Biome formatting checks pass consistently on Windows and Unix.
+*.ts text eol=lf
+*.tsx text eol=lf
+*.js text eol=lf
+*.jsx text eol=lf
+*.cjs text eol=lf
+*.mjs text eol=lf
+*.json text eol=lf
+*.jsonc text eol=lf
+*.css text eol=lf
+*.html text eol=lf
+*.md text eol=lf
+*.yml text eol=lf
+*.yaml text eol=lf
+*.langium text eol=lf
+*.toml text eol=lf
+*.sh text eol=lf
+.gitattributes text eol=lf
+.gitignore text eol=lf
+.husky/pre-commit text eol=lf
