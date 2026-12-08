@@ -125,6 +125,7 @@ npm run start:api
 APIサーバーの稼働状況を確認します。
 
 **レスポンス:**
+
 ```json
 {
   "status": "ok"
@@ -136,6 +137,7 @@ APIサーバーの稼働状況を確認します。
 SPDテキストをSVGに変換します。
 
 **リクエストボディ:**
+
 ```json
 {
   "spd": ":terminal Start\nprocess\n:terminal End",
@@ -155,6 +157,7 @@ SPDテキストをSVGに変換します。
 ```
 
 **レスポンス:**
+
 ```json
 {
   "svg": "<svg>...</svg>"
@@ -258,11 +261,13 @@ Cloudflare Workers にデプロイされた API サーバーを MCP サーバー
 **Gemini CLI での設定例:**
 
 コマンドラインで追加する場合:
+
 ```bash
 gemini mcp add --transport http padtools https://padtools-ts.steelpipe75.workers.dev/mcp
 ```
 
 設定ファイル (`~/.gemini/settings.json`) を直接編集する場合:
+
 ```json
 {
   "mcpServers": {
