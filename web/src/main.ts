@@ -143,6 +143,13 @@ document.addEventListener("DOMContentLoaded", () => {
     editor.layout();
   });
 
+  if (typeof ResizeObserver !== "undefined") {
+    const editorResizeObserver = new ResizeObserver(() => {
+      editor.layout();
+    });
+    editorResizeObserver.observe(spdEditorContainer);
+  }
+
   // テスト用にエディタインスタンスを window に公開
   window.__spdEditor = editor;
   window.__monaco = monaco;
