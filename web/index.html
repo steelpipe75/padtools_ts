@@ -22,28 +22,40 @@
         </div>
         <div class="option-group">
             <label for="fontFamilySelect">Font Family:</label>
-            <select id="fontFamilySelect">
-                <option value="monospace" selected>monospace</option>
-                <option value="sans-serif">sans-serif</option>
-                <option value="serif">serif</option>
-                <option value="cursive">cursive</option>
-                <option value="fantasy">fantasy</option>
-            </select>
-            <input type="text" id="fontFamilyCustomInput" style="display: none;" placeholder="e.g. 'Meiryo', sans-serif">
-            <input type="checkbox" id="customFontCheckbox">
-            <label for="customFontCheckbox" class="checkbox-label">Custom</label>
+            <div class="option-controls">
+                <select id="fontFamilySelect">
+                    <option value="monospace" selected>monospace</option>
+                    <option value="sans-serif">sans-serif</option>
+                    <option value="serif">serif</option>
+                    <option value="cursive">cursive</option>
+                    <option value="fantasy">fantasy</option>
+                </select>
+                <input type="text" id="fontFamilyCustomInput" style="display: none;" placeholder="e.g. 'Meiryo', sans-serif">
+                <span class="option-item">
+                    <input type="checkbox" id="customFontCheckbox">
+                    <label for="customFontCheckbox" class="checkbox-label">Custom</label>
+                </span>
+            </div>
         </div>
         <div class="option-group">
             <label for="baseBackgroundColorInput">Base Background Color:</label>
-            <input type="color" id="baseBackgroundColorInput" value="#ffffff">
-            <input type="checkbox" id="transparentBackgroundCheckbox" checked>
-            <label for="transparentBackgroundCheckbox">Transparent</label>
+            <div class="option-controls">
+                <input type="color" id="baseBackgroundColorInput" value="#ffffff">
+                <span class="option-item">
+                    <input type="checkbox" id="transparentBackgroundCheckbox" checked>
+                    <label for="transparentBackgroundCheckbox" class="checkbox-label">Transparent</label>
+                </span>
+            </div>
         </div>
         <div class="option-group">
             <label for="backgroundColorInput">Node Background Color:</label>
-            <input type="color" id="backgroundColorInput" value="#ffffff">
-            <input type="checkbox" id="transparentNodeBackgroundCheckbox">
-            <label for="transparentNodeBackgroundCheckbox">Transparent</label>
+            <div class="option-controls">
+                <input type="color" id="backgroundColorInput" value="#ffffff">
+                <span class="option-item">
+                    <input type="checkbox" id="transparentNodeBackgroundCheckbox">
+                    <label for="transparentNodeBackgroundCheckbox" class="checkbox-label">Transparent</label>
+                </span>
+            </div>
         </div>
         <div class="option-group">
             <label for="textColorInput">Text Color:</label>
@@ -51,10 +63,16 @@
         </div>
         <div class="option-group">
             <span class="label-text">List Render Type:</span>
-            <input type="radio" id="listRenderTypeTerminalOffset" name="listRenderType" value="TerminalOffset" checked>
-            <label for="listRenderTypeTerminalOffset">TerminalOffset</label>
-            <input type="radio" id="listRenderTypeOriginal" name="listRenderType" value="Original">
-            <label for="listRenderTypeOriginal">Original</label>
+            <div class="option-controls">
+                <span class="option-item">
+                    <input type="radio" id="listRenderTypeTerminalOffset" name="listRenderType" value="TerminalOffset" checked>
+                    <label for="listRenderTypeTerminalOffset" class="checkbox-label">TerminalOffset</label>
+                </span>
+                <span class="option-item">
+                    <input type="radio" id="listRenderTypeOriginal" name="listRenderType" value="Original">
+                    <label for="listRenderTypeOriginal" class="checkbox-label">Original</label>
+                </span>
+            </div>
         </div>
         <button id="applyOptionsButton" type="button">
             <span class="material-symbols-outlined">settings</span>
@@ -64,12 +82,18 @@
 
     <div class="container">
         <div class="input-section">
-            <h2>Input</h2>
-            <div class="input-mode-group">
-                <input type="radio" id="inputModeSpd" name="inputMode" value="spd" checked>
-                <label for="inputModeSpd">入力をSPDとして解釈</label>
-                <input type="radio" id="inputModeAst" name="inputMode" value="ast">
-                <label for="inputModeAst">入力をAST(JSON)として解釈</label>
+            <div class="section-header">
+                <h2>Input</h2>
+                <div class="input-mode-group">
+                    <span class="option-item">
+                        <input type="radio" id="inputModeSpd" name="inputMode" value="spd" checked>
+                        <label for="inputModeSpd">入力をSPDとして解釈</label>
+                    </span>
+                    <span class="option-item">
+                        <input type="radio" id="inputModeAst" name="inputMode" value="ast">
+                        <label for="inputModeAst">入力をAST(JSON)として解釈</label>
+                    </span>
+                </div>
             </div>
             <div id="spdEditorContainer" class="editor-container"></div>
             <textarea id="spdInput" style="display: none;"></textarea>
@@ -97,14 +121,22 @@
             <div class="output-header">
                 <h2>Output</h2>
                 <div class="display-mode-group">
-                    <input type="radio" id="displayModeSvg" name="displayMode" value="svg" checked>
-                    <label for="displayModeSvg">SVG</label>
-                    <input type="radio" id="displayModeAst" name="displayMode" value="ast">
-                    <label for="displayModeAst">AST (JSON)</label>
-                    <input type="radio" id="displayModeAstPretty" name="displayMode" value="astPretty">
-                    <label for="displayModeAstPretty">AST (JSON pretty)</label>
-                    <input type="radio" id="displayModeError" name="displayMode" value="error" disabled>
-                    <label for="displayModeError" id="displayModeErrorLabel">Error</label>
+                    <span class="option-item">
+                        <input type="radio" id="displayModeSvg" name="displayMode" value="svg" checked>
+                        <label for="displayModeSvg">SVG</label>
+                    </span>
+                    <span class="option-item">
+                        <input type="radio" id="displayModeAst" name="displayMode" value="ast">
+                        <label for="displayModeAst">AST (JSON)</label>
+                    </span>
+                    <span class="option-item">
+                        <input type="radio" id="displayModeAstPretty" name="displayMode" value="astPretty">
+                        <label for="displayModeAstPretty">AST (JSON pretty)</label>
+                    </span>
+                    <span class="option-item">
+                        <input type="radio" id="displayModeError" name="displayMode" value="error" disabled>
+                        <label for="displayModeError" id="displayModeErrorLabel">Error</label>
+                    </span>
                 </div>
             </div>
             <div class="output-container">
@@ -132,7 +164,7 @@
                         </button>
                         <div class="toolbar-divider"></div>
                         <button id="fullscreenButton" type="button" title="Fullscreen">
-                            <span class="material-symbols-outlined">fullscreen</span>
+                            <span class="material-symbols-outlined" id="fullscreenIcon">fullscreen</span>
                         </button>
                     </div>
                     <div id="svgOutput">

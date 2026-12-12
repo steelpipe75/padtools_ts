@@ -1,7 +1,13 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
 html,
 body {
-  height: 95%;
   margin: 0;
+  min-height: 100%;
 }
 
 body {
@@ -10,8 +16,10 @@ body {
   color: #333;
   display: flex;
   flex-direction: column;
+  min-height: 100dvh;
   padding: 20px;
   padding-bottom: 30px;
+  overflow-x: hidden;
 }
 
 h1 {
@@ -19,12 +27,15 @@ h1 {
   text-align: center;
   margin-top: 0;
   margin-bottom: 10px;
+  font-size: clamp(1.25rem, 2.5vw + 0.5rem, 2rem);
+  line-height: 1.3;
+  word-break: break-word;
 }
 
 .reference-link,
 .github-link {
   text-align: center;
-  margin-bottom: 0; /* 親要素で余白を管理するため */
+  margin: 0;
 }
 
 .reference-link a,
@@ -40,37 +51,86 @@ h1 {
 
 .link-group {
   display: flex;
-  justify-content: center; /* 中央揃え */
-  gap: 20px; /* リンク間のスペース */
-  margin-bottom: 20px; /* 下部の余白 */
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px 20px;
+  margin-bottom: 16px;
 }
 
 .container {
   display: flex;
   gap: 20px;
-  flex-grow: 1;
+  flex: 1 1 auto;
   flex-direction: row;
   align-items: stretch;
+  min-width: 0;
 }
 
 .input-section,
 .output-section {
-  flex: 1;
-  min-width: 300px;
+  flex: 1 1 0;
+  min-width: 0;
   background-color: #fff;
   padding: 20px;
   border-radius: 8px;
   box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
   display: flex;
   flex-direction: column;
-  height: 100%;
 }
 
 h2 {
   color: #0056b3;
-  padding-bottom: 10px;
+  padding-bottom: 6px;
   margin-top: 0;
+  margin-bottom: 8px;
+  font-size: clamp(1.1rem, 1.2vw + 0.7rem, 1.5rem);
+}
+
+summary h2 {
+  display: inline-block;
+  border-bottom: 1px solid #eee;
+  margin: 0;
+  padding-bottom: 4px;
+}
+
+.section-header,
+.output-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 16px;
   margin-bottom: 10px;
+}
+
+.section-header h2,
+.output-header h2 {
+  margin-bottom: 0;
+  padding-bottom: 0;
+}
+
+.option-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  white-space: nowrap;
+}
+
+.option-item input[type="radio"],
+.option-item input[type="checkbox"] {
+  margin: 0;
+}
+
+.input-mode-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+  font-size: 14px;
+}
+
+.input-mode-group label {
+  cursor: pointer;
 }
 
 .import-ast-group {
@@ -89,25 +149,25 @@ summary {
   cursor: pointer;
   display: flex;
   align-items: center;
+  user-select: none;
 }
 
 details > summary {
   list-style: none;
 }
+
 details > summary::-webkit-details-marker {
   display: none;
-}
-
-summary h2 {
-  display: inline-block;
-  border-bottom: 1px solid #eee;
-  margin-right: 10px;
 }
 
 summary::before {
   content: "▶";
   font-size: 1em;
   margin-right: 10px;
+}
+
+details[open] > summary {
+  margin-bottom: 14px;
 }
 
 details[open] > summary::before {
@@ -120,21 +180,19 @@ textarea {
   padding: 10px;
   border: 1px solid #ddd;
   border-radius: 4px;
-  box-sizing: border-box;
   margin-bottom: 10px;
   font-family: monospace;
   resize: vertical;
-  height: 100%;
 }
 
 .editor-container {
   width: 100%;
+  min-width: 0;
   flex: 1 1 auto;
-  min-height: 300px;
+  min-height: 360px;
   border: 1px solid #ddd;
   border-radius: 4px;
-  box-sizing: border-box;
-  margin-bottom: 10px;
+  margin-bottom: 12px;
   overflow: hidden;
 }
 
@@ -151,6 +209,7 @@ button {
   justify-content: center;
   gap: 6px;
   transition: background-color 0.2s;
+  max-width: 100%;
 }
 
 button:hover {
@@ -159,11 +218,11 @@ button:hover {
 
 button .material-symbols-outlined {
   font-size: 20px;
+  flex-shrink: 0;
 }
 
 .file-operations {
   margin-top: 0;
-  margin-bottom: 10px;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -173,12 +232,23 @@ button .material-symbols-outlined {
 
 .button-group {
   display: flex;
+  flex-wrap: wrap;
   gap: 8px;
 }
 
 .file-input-group {
   display: flex;
   align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.file-input-group input[type="file"] {
+  max-width: 100%;
+  min-width: 0;
+  font-size: 13px;
 }
 
 .file-input-group label {
@@ -188,37 +258,47 @@ button .material-symbols-outlined {
   cursor: pointer;
   font-weight: bold;
   font-size: 14px;
+  white-space: nowrap;
 }
 
 .svg-operations {
-  margin-top: 10px;
-  text-align: right;
+  margin-top: 12px;
+  display: flex;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 8px;
 }
 
 .output-container {
-  flex-grow: 1;
+  flex: 1 1 auto;
   display: flex;
   flex-direction: column;
-  min-height: 0;
-  margin-bottom: 10px;
-  height: 100%;
+  min-width: 0;
+  min-height: 360px;
 }
 
 .output-view {
   display: flex;
   flex-direction: column;
-  height: 100%;
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 0;
   border: 1px solid #ddd;
   border-radius: 4px;
   background-color: #fff;
   overflow: hidden;
 }
 
+.options-section button {
+  margin-top: 8px;
+}
+
 .viewer-toolbar {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 12px;
-  padding: 4px 12px;
+  gap: 6px 10px;
+  padding: 6px 10px;
   background-color: #f0f0f0;
   border-bottom: 1px solid #ddd;
   font-size: 14px;
@@ -228,13 +308,14 @@ button .material-symbols-outlined {
   display: flex;
   align-items: center;
   gap: 4px;
+  flex-wrap: nowrap;
 }
 
 .toolbar-divider {
   width: 1px;
   height: 20px;
   background-color: #ccc;
-  margin: 0 4px;
+  margin: 0 2px;
 }
 
 .toolbar-text-divider {
@@ -293,13 +374,16 @@ button .material-symbols-outlined {
 }
 
 #svgOutput {
-  flex-grow: 1;
+  flex: 1 1 auto;
   overflow: auto;
   padding: 20px;
   display: flex;
   justify-content: flex-start;
   align-items: flex-start;
   background-color: #fff;
+  min-width: 0;
+  min-height: 0;
+  -webkit-overflow-scrolling: touch;
 }
 
 #svgOutput.show-checkerboard {
@@ -317,24 +401,29 @@ button .material-symbols-outlined {
 #svgOutput svg {
   transform-origin: top left;
   box-shadow: 0 0 10px rgba(0, 0, 0, 0.3);
+  flex-shrink: 0;
 }
 
 #astOutput {
   border: 1px solid #ddd;
-  flex-grow: 1;
+  flex: 1 1 auto;
+  width: 100%;
+  min-width: 0;
+  min-height: 0;
   padding: 10px;
   border-radius: 4px;
   background-color: #f8f8f8;
   font-family: monospace;
   white-space: pre;
+  overflow: auto;
   margin: 0;
-  height: 100%;
   resize: none;
-  box-sizing: border-box;
 }
 
 #errorOutput {
-  flex-grow: 1;
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 0;
   overflow: auto;
   background-color: #fff;
   border: 1px solid #ddd;
@@ -345,26 +434,32 @@ button .material-symbols-outlined {
 .option-group {
   display: flex;
   align-items: center;
-  margin-bottom: 10px;
-  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+  gap: 8px 12px;
 }
 
-.option-group label,
-.option-group .label-text {
+.option-group > label,
+.option-group > .label-text {
   font-weight: bold;
-  min-width: 80px;
+  min-width: 180px;
+}
+
+.option-controls {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  flex: 1 1 auto;
+  min-width: 0;
 }
 
 .display-mode-group {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 10px;
+  gap: 8px 12px;
   font-size: 14px;
-  margin-bottom: 10px;
-}
-
-.display-mode-group input[type="radio"] {
-  margin: 0;
 }
 
 .display-mode-group label {
@@ -377,7 +472,11 @@ button .material-symbols-outlined {
   background-color: #f4f4f4;
 }
 
-#svgViewer:fullscreen .viewer-toolbar {
+#svgViewer:fullscreen .options-section button {
+  margin-top: 8px;
+}
+
+.viewer-toolbar {
   padding: 10px 20px;
 }
 
@@ -394,7 +493,7 @@ button .material-symbols-outlined {
   margin: 0;
   font-family: sans-serif;
   line-height: 1.5;
-  word-break: break-all;
+  word-break: break-word;
 }
 
 .error-line {
@@ -411,10 +510,10 @@ button .material-symbols-outlined {
 
 .options-section {
   background-color: #fff;
-  padding: 20px;
+  padding: 16px 20px;
   border-radius: 8px;
   box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-  margin-bottom: 20px;
+  margin-bottom: 16px;
 }
 
 .option-group input[type="number"],
@@ -423,6 +522,7 @@ button .material-symbols-outlined {
   padding: 8px;
   border: 1px solid #ddd;
   border-radius: 4px;
+  max-width: 100%;
 }
 
 .option-group input[type="number"] {
@@ -430,13 +530,15 @@ button .material-symbols-outlined {
 }
 
 .option-group input[type="text"] {
-  flex-grow: 1;
+  flex: 1 1 200px;
   max-width: 300px;
+  min-width: 0;
 }
 
 .option-group label.checkbox-label {
   min-width: auto;
   font-weight: normal;
+  cursor: pointer;
 }
 
 .display-mode-group input[type="radio"]:disabled + label {
@@ -444,14 +546,161 @@ button .material-symbols-outlined {
   color: #999;
 }
 
-.options-section button {
-  margin-top: 10px;
-}
-
 .version-badge {
-  font-size: 1rem;
+  font-size: 0.9rem;
   color: #888;
   vertical-align: middle;
   font-weight: normal;
-  margin-left: 10px;
+  margin-left: 6px;
+  white-space: nowrap;
+}
+
+/* 大画面PC: 画面領域を有効活用 */
+@media (min-width: 1025px) {
+  body {
+    height: 100dvh;
+    overflow-y: auto;
+  }
+
+  .container {
+    min-height: 460px;
+  }
+
+  .editor-container {
+    min-height: 0;
+    height: 100%;
+  }
+
+  .output-container {
+    min-height: 0;
+    height: 100%;
+  }
+}
+
+/* タブレット・小さめのラップトップ */
+@media (max-width: 1024px) {
+  .container {
+    flex-direction: column;
+  }
+
+  .input-section,
+  .output-section {
+    flex: none;
+    width: 100%;
+  }
+
+  .editor-container {
+    height: 45vh;
+    min-height: 280px;
+    max-height: 480px;
+    flex: none;
+  }
+
+  .output-container {
+    height: 50vh;
+    min-height: 320px;
+    max-height: 600px;
+    flex: none;
+  }
+}
+
+/* スマートフォン */
+@media (max-width: 600px) {
+  body {
+    padding: 12px;
+    padding-bottom: 24px;
+  }
+
+  .link-group {
+    gap: 6px 14px;
+    font-size: 14px;
+    margin-bottom: 12px;
+  }
+
+  .options-section,
+  .input-section,
+  .output-section {
+    padding: 14px;
+  }
+
+  .option-group {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+  }
+
+  .option-group > label,
+  .option-group > .label-text {
+    min-width: 0;
+  }
+
+  .option-controls {
+    width: 100%;
+  }
+
+  .option-group input[type="text"] {
+    width: 100%;
+    max-width: none;
+    flex: 1 1 100%;
+  }
+
+  .options-section button {
+    width: 100%;
+  }
+
+  .section-header,
+  .output-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+  }
+
+  .editor-container {
+    height: 40vh;
+    min-height: 240px;
+  }
+
+  .output-container {
+    height: 45vh;
+    min-height: 280px;
+  }
+
+  .file-operations {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .button-group {
+    width: 100%;
+  }
+
+  .button-group button {
+    flex: 1 1 calc(50% - 4px);
+    min-width: 130px;
+  }
+
+  .svg-operations button {
+    width: 100%;
+  }
+
+  .viewer-toolbar {
+    padding: 6px 8px;
+    gap: 4px 6px;
+  }
+
+  .toolbar-divider {
+    display: none;
+  }
+
+  #svgOutput {
+    padding: 12px;
+  }
+
+  #errorOutput {
+    padding: 12px;
+  }
+
+  #svgViewer:fullscreen #svgOutput {
+    padding: 16px;
+  }
 }

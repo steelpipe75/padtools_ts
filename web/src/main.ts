@@ -85,6 +85,9 @@ document.addEventListener("DOMContentLoaded", () => {
   const fullscreenButton = document.getElementById(
     "fullscreenButton",
   ) as HTMLButtonElement;
+  const fullscreenIcon = document.getElementById(
+    "fullscreenIcon",
+  ) as HTMLSpanElement;
   const checkerboardButton = document.getElementById(
     "checkerboardButton",
   ) as HTMLButtonElement;
@@ -142,6 +145,13 @@ document.addEventListener("DOMContentLoaded", () => {
   window.addEventListener("resize", () => {
     editor.layout();
   });
+
+  if (typeof ResizeObserver !== "undefined") {
+    const editorResizeObserver = new ResizeObserver(() => {
+      editor.layout();
+    });
+    editorResizeObserver.observe(spdEditorContainer);
+  }
 
   // テスト用にエディタインスタンスを window に公開
   window.__spdEditor = editor;
@@ -223,6 +233,16 @@ document.addEventListener("DOMContentLoaded", () => {
       zoomLevelInput.blur();
     }
   });
+
+  const updateFullscreenButton = () => {
+    const isFullscreen = document.fullscreenElement === svgViewer;
+    fullscreenIcon.textContent = isFullscreen
+      ? "fullscreen_exit"
+      : "fullscreen";
+    fullscreenButton.title = isFullscreen ? "Exit Fullscreen" : "Fullscreen";
+  };
+
+  document.addEventListener("fullscreenchange", updateFullscreenButton);
 
   fullscreenButton.addEventListener("click", () => {
     if (!document.fullscreenElement) {
