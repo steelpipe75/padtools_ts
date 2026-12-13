@@ -6,7 +6,7 @@ padtools_ts はPAD図を活用することを目的として作成された、PA
 
 このプロジェクトは、padtools (https://github.com/knaou/padtools) をTypeScriptで書き直したものです。
 
-[![CI](https://github.com/steelpipe75/padtools_ts/actions/workflows/pipeline.yml/badge.svg)](https://github.com/steelpipe75/padtools_ts/actions/workflows/pipeline.yml) [![codecov](https://codecov.io/gh/steelpipe75/padtools_ts/branch/main/graph/badge.svg)](https://codecov.io/gh/steelpipe75/padtools_ts) [![smithery badge](https://smithery.ai/badge/steelpipe75/padtools_ts)](https://smithery.ai/servers/steelpipe75/padtools_ts)
+[![CI](https://github.com/steelpipe75/padtools_ts/actions/workflows/pipeline.yml/badge.svg)](https://github.com/steelpipe75/padtools_ts/actions/workflows/pipeline.yml) [![codecov](https://codecov.io/gh/steelpipe75/padtools_ts/branch/main/graph/badge.svg)](https://codecov.io/gh/steelpipe75/padtools_ts)
 
 ## 今すぐ試す
 
@@ -256,7 +256,6 @@ Hono API サーバーの `/mcp` エンドポイントが MCP サーバーとし�
 Cloudflare Workers にデプロイされた API サーバーを MCP サーバーとして利用できます。
 
 - URL: `https://padtools-ts.steelpipe75.workers.dev/mcp`
-- Smithery: [https://smithery.ai/servers/steelpipe75/padtools_ts](https://smithery.ai/servers/steelpipe75/padtools_ts)
 
 **Gemini CLI での設定例:**
 
@@ -406,4 +405,3 @@ npm run build:web:gh-pages
 - 公開サイト (GitHub Pages) : [https://steelpipe75.github.io/padtools_ts/](https://steelpipe75.github.io/padtools_ts/)
 - 公開サイト (Cloudflare Pages) : [https://padtools-ts.pages.dev/](https://padtools-ts.pages.dev/)
 - 公開APIサーバー (Cloudflare Workers) : [https://padtools-ts.steelpipe75.workers.dev/docs](https://padtools-ts.steelpipe75.workers.dev/docs)
-- Smithery (MCP Server) : [https://smithery.ai/servers/steelpipe75/padtools_ts](https://smithery.ai/servers/steelpipe75/padtools_ts)
