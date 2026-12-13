@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang=ja><script type=module src=/editorWebWorkerMain.b1363832.js></script><link rel=stylesheet href=/web.d3fbb9aa.css><meta charset=UTF-8><meta name=viewport content="width=device-width, initial-scale=1.0"><title>SPD to SVG Converter</title><link rel=stylesheet href=/web.a88723cc.css><link rel=stylesheet href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200"><body>
+<!DOCTYPE html><html lang=ja><script type=module src=/editorWebWorkerMain.b1363832.js></script><link rel=stylesheet href=/web.d3fbb9aa.css><meta charset=UTF-8><meta name=viewport content="width=device-width, initial-scale=1.0"><title>SPD to SVG Converter</title><link rel=stylesheet href=/web.08664b07.css><link rel=stylesheet href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200"><body>
     <h1>SPD(Simple PAD Description) to SVG Converter <span class=version-badge>v<span id=appVersion></span></span></h1>
     <div class=link-group>
         <p class=reference-link><a href=/commands.html>SPD Commands Reference</a></p>
@@ -150,8 +150,9 @@
                             </button>
                         </div>
                         <div class=toolbar-divider></div>
-                        <button id=checkerboardButton type=button title="Toggle Checkerboard">
-                            <span class=material-symbols-outlined id=checkerboardIcon>grid_on</span>
+                        <button id=checkerboardButton type=button class=active title="Toggle Checkerboard" aria-pressed=true>
+                            <span class="checkerboard-icon-on material-symbols-outlined" aria-hidden=true>grid_on</span>
+                            <span class="checkerboard-icon-off material-symbols-outlined" aria-hidden=true>grid_off</span>
                         </button>
                         <div class=toolbar-divider></div>
                         <button id=fullscreenButton type=button title=Fullscreen>
@@ -177,5 +178,5 @@
             </div>
         </div>
     </div>
-    <script type=module src=/web.50004feb.js></script>
+    <script type=module src=/web.159dfd62.js></script>
 
