@@ -159,8 +159,9 @@
                             </button>
                         </div>
                         <div class="toolbar-divider"></div>
-                        <button id="checkerboardButton" type="button" title="Toggle Checkerboard">
-                            <span class="material-symbols-outlined" id="checkerboardIcon">grid_on</span>
+                        <button id="checkerboardButton" type="button" class="active" title="Toggle Checkerboard" aria-pressed="true">
+                            <span class="material-symbols-outlined checkerboard-icon-on" aria-hidden="true">grid_on</span>
+                            <span class="material-symbols-outlined checkerboard-icon-off" aria-hidden="true">grid_off</span>
                         </button>
                         <div class="toolbar-divider"></div>
                         <button id="fullscreenButton" type="button" title="Fullscreen">
