@@ -91,9 +91,6 @@ document.addEventListener("DOMContentLoaded", () => {
   const checkerboardButton = document.getElementById(
     "checkerboardButton",
   ) as HTMLButtonElement;
-  const checkerboardIcon = document.getElementById(
-    "checkerboardIcon",
-  ) as HTMLSpanElement;
 
   let zoomLevel = 1.0;
   let showCheckerboard = true;
@@ -179,13 +176,12 @@ document.addEventListener("DOMContentLoaded", () => {
       svgOutput.classList.add("show-checkerboard");
       svgOutput.style.backgroundColor = "";
       checkerboardButton.classList.add("active");
-      checkerboardIcon.textContent = "grid_on";
     } else {
       svgOutput.classList.remove("show-checkerboard");
       svgOutput.style.backgroundColor = baseBackgroundColorInput.value;
       checkerboardButton.classList.remove("active");
-      checkerboardIcon.textContent = "grid_off";
     }
+    checkerboardButton.setAttribute("aria-pressed", String(showCheckerboard));
   };
 
   checkerboardButton.addEventListener("click", () => {

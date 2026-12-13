@@ -341,6 +341,33 @@ button .material-symbols-outlined {
   font-size: 20px;
 }
 
+#checkerboardButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+}
+
+#checkerboardButton .checkerboard-icon-on,
+#checkerboardButton .checkerboard-icon-off {
+  transition: opacity 0.15s ease;
+}
+
+#checkerboardButton .checkerboard-icon-on {
+  opacity: 0.3;
+}
+
+#checkerboardButton .checkerboard-icon-off {
+  opacity: 1;
+}
+
+#checkerboardButton.active .checkerboard-icon-on {
+  opacity: 1;
+}
+
+#checkerboardButton.active .checkerboard-icon-off {
+  opacity: 0.3;
+}
+
 .zoom-input-group {
   display: flex;
   align-items: center;
