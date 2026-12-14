@@ -82,6 +82,12 @@ document.addEventListener("DOMContentLoaded", () => {
   const zoomLevelInput = document.getElementById(
     "zoomLevelInput",
   ) as HTMLInputElement;
+  const fitWidthButton = document.getElementById(
+    "fitWidthButton",
+  ) as HTMLButtonElement;
+  const fitHeightButton = document.getElementById(
+    "fitHeightButton",
+  ) as HTMLButtonElement;
   const fullscreenButton = document.getElementById(
     "fullscreenButton",
   ) as HTMLButtonElement;
@@ -92,7 +98,12 @@ document.addEventListener("DOMContentLoaded", () => {
     "checkerboardButton",
   ) as HTMLButtonElement;
 
+  type FitMode = "none" | "width" | "height";
+  const MIN_ZOOM = 0.05;
+  const MAX_ZOOM = 10.0;
+
   let zoomLevel = 1.0;
+  let fitMode: FitMode = "none";
   let showCheckerboard = true;
   let lastSuccessfulDisplayMode: "svg" | "ast" | "astPretty" = "svg";
 
@@ -189,33 +200,127 @@ document.addEventListener("DOMContentLoaded", () => {
     updateViewerBackground();
   });
 
+  const getSvgNaturalSize = (
+    svgElement: SVGSVGElement,
+  ): { width: number; height: number } | null => {
+    const widthAttr = Number.parseFloat(svgElement.getAttribute("width") ?? "");
+    const heightAttr = Number.parseFloat(
+      svgElement.getAttribute("height") ?? "",
+    );
+    if (widthAttr > 0 && heightAttr > 0) {
+      return { width: widthAttr, height: heightAttr };
+    }
+    const viewBox = svgElement.viewBox?.baseVal;
+    if (viewBox && viewBox.width > 0 && viewBox.height > 0) {
+      return { width: viewBox.width, height: viewBox.height };
+    }
+    return null;
+  };
+
+  const calculateFitZoom = (mode: "width" | "height"): number | null => {
+    const svgElement = svgOutput.querySelector("svg");
+    if (!svgElement) return null;
+
+    const size = getSvgNaturalSize(svgElement);
+    if (!size) return null;
+
+    const style = getComputedStyle(svgOutput);
+    const paddingX =
+      Number.parseFloat(style.paddingLeft) +
+      Number.parseFloat(style.paddingRight);
+    const paddingY =
+      Number.parseFloat(style.paddingTop) +
+      Number.parseFloat(style.paddingBottom);
+    const availableWidth = svgOutput.clientWidth - paddingX;
+    const availableHeight = svgOutput.clientHeight - paddingY;
+
+    if (availableWidth <= 0 || availableHeight <= 0) return null;
+
+    return mode === "width"
+      ? availableWidth / size.width
+      : availableHeight / size.height;
+  };
+
+  const applyZoomStyle = (svgElement: SVGSVGElement, level: number) => {
+    svgElement.style.transform = `scale(${level})`;
+
+    if (Math.abs(level - 1.0) < 1e-6) {
+      svgElement.style.marginRight = "";
+      svgElement.style.marginBottom = "";
+      return;
+    }
+
+    const size = getSvgNaturalSize(svgElement);
+    if (size) {
+      svgElement.style.marginRight = `${size.width * (level - 1)}px`;
+      svgElement.style.marginBottom = `${size.height * (level - 1)}px`;
+    }
+  };
+
+  const updateFitButtons = () => {
+    fitWidthButton.classList.toggle("active", fitMode === "width");
+    fitWidthButton.setAttribute("aria-pressed", String(fitMode === "width"));
+    fitHeightButton.classList.toggle("active", fitMode === "height");
+    fitHeightButton.setAttribute("aria-pressed", String(fitMode === "height"));
+  };
+
   const updateZoom = (newLevel?: number) => {
     if (newLevel !== undefined) {
-      zoomLevel = Math.max(0.1, Math.min(newLevel, 5.0));
+      zoomLevel = Math.max(MIN_ZOOM, Math.min(newLevel, MAX_ZOOM));
+    } else if (fitMode !== "none") {
+      const calculated = calculateFitZoom(fitMode);
+      if (calculated !== null) {
+        zoomLevel = Math.max(MIN_ZOOM, Math.min(calculated, MAX_ZOOM));
+      }
     }
 
     const svgElement = svgOutput.querySelector("svg");
     if (svgElement) {
-      svgElement.style.transform = `scale(${zoomLevel})`;
+      applyZoomStyle(svgElement, zoomLevel);
     }
     if (zoomLevelInput) {
       zoomLevelInput.value = Math.round(zoomLevel * 100).toString();
     }
   };
 
+  const setFitMode = (mode: FitMode) => {
+    fitMode = mode;
+    updateFitButtons();
+    updateZoom();
+  };
+
+  const clearFitMode = () => {
+    if (fitMode !== "none") {
+      fitMode = "none";
+      updateFitButtons();
+    }
+  };
+
   zoomInButton.addEventListener("click", () => {
+    clearFitMode();
     updateZoom(zoomLevel + 0.1);
   });
 
   zoomOutButton.addEventListener("click", () => {
+    clearFitMode();
     updateZoom(zoomLevel - 0.1);
   });
 
   resetZoomButton.addEventListener("click", () => {
+    clearFitMode();
     updateZoom(1.0);
   });
 
+  fitWidthButton.addEventListener("click", () => {
+    setFitMode(fitMode === "width" ? "none" : "width");
+  });
+
+  fitHeightButton.addEventListener("click", () => {
+    setFitMode(fitMode === "height" ? "none" : "height");
+  });
+
   zoomLevelInput.addEventListener("change", () => {
+    clearFitMode();
     const value = parseInt(zoomLevelInput.value, 10);
     if (!Number.isNaN(value)) {
       updateZoom(value / 100);
@@ -229,6 +334,21 @@ document.addEventListener("DOMContentLoaded", () => {
       zoomLevelInput.blur();
     }
   });
+
+  let fitResizeRafId: number | null = null;
+  const svgOutputResizeObserver = new ResizeObserver(() => {
+    if (fitMode === "none") return;
+    if (fitResizeRafId !== null) {
+      cancelAnimationFrame(fitResizeRafId);
+    }
+    fitResizeRafId = requestAnimationFrame(() => {
+      fitResizeRafId = null;
+      if (fitMode !== "none") {
+        updateZoom();
+      }
+    });
+  });
+  svgOutputResizeObserver.observe(svgOutput);
 
   const updateFullscreenButton = () => {
     const isFullscreen = document.fullscreenElement === svgViewer;
