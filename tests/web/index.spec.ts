@@ -339,4 +339,84 @@ test.describe("E2E tests for web", () => {
     expect(tokenTypes).toContain("string.key.json");
     expect(tokenTypes).toContain("string.value.json");
   });
+
+  test("should support fit width and fit height zoom modes", async ({
+    page,
+  }) => {
+    const fitWidthButton = page.locator("#fitWidthButton");
+    const fitHeightButton = page.locator("#fitHeightButton");
+    const zoomLevelInput = page.locator("#zoomLevelInput");
+
+    await expect(fitWidthButton).toBeVisible();
+    await expect(fitHeightButton).toBeVisible();
+    await expect(fitWidthButton).toHaveAttribute("aria-pressed", "false");
+    await expect(fitHeightButton).toHaveAttribute("aria-pressed", "false");
+
+    // 縦長のシンプルな図を入力して Fit Width を試す
+    await setMonacoValue(page, ":terminal start\na\nb\nc\nd\ne\n:terminal end");
+    await expect(page.locator("#svgOutput svg")).toBeVisible();
+
+    await fitWidthButton.click();
+    await expect(fitWidthButton).toHaveAttribute("aria-pressed", "true");
+    await expect(fitHeightButton).toHaveAttribute("aria-pressed", "false");
+
+    const widthFitMetrics = await page.evaluate(() => {
+      const svgOutput = document.getElementById("svgOutput");
+      const svg = svgOutput?.querySelector("svg");
+      if (!svgOutput || !svg) {
+        return { availableWidth: 0, renderedWidth: -1 };
+      }
+      const style = getComputedStyle(svgOutput);
+      const availableWidth =
+        svgOutput.clientWidth -
+        Number.parseFloat(style.paddingLeft) -
+        Number.parseFloat(style.paddingRight);
+      const renderedWidth = svg.getBoundingClientRect().width;
+      return { availableWidth, renderedWidth };
+    });
+    expect(
+      Math.abs(widthFitMetrics.renderedWidth - widthFitMetrics.availableWidth),
+    ).toBeLessThan(3);
+
+    // Fit Height に切り替える
+    await fitHeightButton.click();
+    await expect(fitWidthButton).toHaveAttribute("aria-pressed", "false");
+    await expect(fitHeightButton).toHaveAttribute("aria-pressed", "true");
+
+    const heightFitMetrics = await page.evaluate(() => {
+      const svgOutput = document.getElementById("svgOutput");
+      const svg = svgOutput?.querySelector("svg");
+      if (!svgOutput || !svg) {
+        return { availableHeight: 0, renderedHeight: -1 };
+      }
+      const style = getComputedStyle(svgOutput);
+      const availableHeight =
+        svgOutput.clientHeight -
+        Number.parseFloat(style.paddingTop) -
+        Number.parseFloat(style.paddingBottom);
+      const renderedHeight = svg.getBoundingClientRect().height;
+      return { availableHeight, renderedHeight };
+    });
+    expect(
+      Math.abs(
+        heightFitMetrics.renderedHeight - heightFitMetrics.availableHeight,
+      ),
+    ).toBeLessThan(3);
+
+    const zoomBeforeEdit = await zoomLevelInput.inputValue();
+
+    // SPD を編集して図のサイズが変わっても Fit Height が維持され倍率が再計算されること
+    await setMonacoValue(
+      page,
+      ":terminal start\na\nb\nc\nd\ne\nf\ng\nh\ni\nj\n:terminal end",
+    );
+    await expect(fitHeightButton).toHaveAttribute("aria-pressed", "true");
+    const zoomAfterEdit = await zoomLevelInput.inputValue();
+    expect(Number(zoomAfterEdit)).toBeLessThan(Number(zoomBeforeEdit));
+
+    // Reset Zoom で Fit モードが解除され 100% に戻ること
+    await page.click("#resetZoomButton");
+    await expect(fitHeightButton).toHaveAttribute("aria-pressed", "false");
+    await expect(zoomLevelInput).toHaveValue("100");
+  });
 });

@@ -337,6 +337,13 @@ button .material-symbols-outlined {
   border-color: #ccc;
 }
 
+#fitWidthButton.active,
+#fitHeightButton.active {
+  background-color: #dbeafe;
+  border-color: #93c5fd;
+  color: #1d4ed8;
+}
+
 .viewer-toolbar button .material-symbols-outlined {
   font-size: 20px;
 }

@@ -148,7 +148,7 @@
                             </button>
                             <span class="toolbar-text-divider">:</span>
                             <div class="zoom-input-group">
-                                <input type="number" id="zoomLevelInput" value="100" min="10" max="500" step="10">%
+                                <input type="number" id="zoomLevelInput" value="100" min="5" max="1000" step="10">%
                             </div>
                             <button id="resetZoomButton" type="button" title="Reset Zoom">
                                 <span class="material-symbols-outlined">frame_inspect</span>
@@ -156,6 +156,13 @@
                             <span class="toolbar-text-divider">:</span>
                             <button id="zoomInButton" type="button" title="Zoom In">
                                 <span class="material-symbols-outlined">zoom_in</span>
+                            </button>
+                            <span class="toolbar-text-divider">|</span>
+                            <button id="fitWidthButton" type="button" title="Fit Width" aria-pressed="false">
+                                <span class="material-symbols-outlined">fit_page_width</span>
+                            </button>
+                            <button id="fitHeightButton" type="button" title="Fit Height" aria-pressed="false">
+                                <span class="material-symbols-outlined">fit_page_height</span>
                             </button>
                         </div>
                         <div class="toolbar-divider"></div>
