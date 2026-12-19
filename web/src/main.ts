@@ -97,6 +97,9 @@ document.addEventListener("DOMContentLoaded", () => {
   const checkerboardButton = document.getElementById(
     "checkerboardButton",
   ) as HTMLButtonElement;
+  const previewBackgroundColorInput = document.getElementById(
+    "previewBackgroundColorInput",
+  ) as HTMLInputElement;
 
   type FitMode = "none" | "width" | "height";
   const MIN_ZOOM = 0.05;
@@ -187,10 +190,12 @@ document.addEventListener("DOMContentLoaded", () => {
       svgOutput.classList.add("show-checkerboard");
       svgOutput.style.backgroundColor = "";
       checkerboardButton.classList.add("active");
+      previewBackgroundColorInput.disabled = true;
     } else {
       svgOutput.classList.remove("show-checkerboard");
-      svgOutput.style.backgroundColor = baseBackgroundColorInput.value;
+      svgOutput.style.backgroundColor = previewBackgroundColorInput.value;
       checkerboardButton.classList.remove("active");
+      previewBackgroundColorInput.disabled = false;
     }
     checkerboardButton.setAttribute("aria-pressed", String(showCheckerboard));
   };
@@ -373,12 +378,18 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   const fileInput = document.getElementById("fileInput") as HTMLInputElement;
+  const uploadButton = document.getElementById(
+    "uploadButton",
+  ) as HTMLButtonElement;
   const downloadButton = document.getElementById(
     "downloadButton",
   ) as HTMLButtonElement;
   const downloadAstButton = document.getElementById(
     "downloadAstButton",
   ) as HTMLButtonElement;
+  const downloadAstButtonLabel = document.getElementById(
+    "downloadAstButtonLabel",
+  ) as HTMLSpanElement;
   const downloadSvgButton = document.getElementById(
     "downloadSvgButton",
   ) as HTMLButtonElement;
@@ -490,6 +501,9 @@ document.addEventListener("DOMContentLoaded", () => {
         astOutput.style.display = "block";
         downloadSvgButton.style.display = "none";
         downloadAstButton.style.display = "inline-flex";
+        downloadAstButtonLabel.textContent = isAstPrettyMode
+          ? "Download AST (pretty)"
+          : "Download AST";
 
         const indent = isAstPrettyMode ? 2 : undefined;
         astOutput.value = serializeAST(ast, indent);
@@ -580,6 +594,10 @@ document.addEventListener("DOMContentLoaded", () => {
   displayModeAstPretty.addEventListener("change", convertAndRender);
   applyOptionsButton.addEventListener("click", convertAndRender);
 
+  uploadButton.addEventListener("click", () => {
+    fileInput.click();
+  });
+
   fileInput.addEventListener("change", (event) => {
     const file = (event.target as HTMLInputElement).files?.[0];
     if (file) {
@@ -597,6 +615,7 @@ document.addEventListener("DOMContentLoaded", () => {
       };
       reader.readAsText(file);
     }
+    fileInput.value = "";
   });
 
   function triggerDownload(blob: Blob, fileName: string) {
@@ -666,10 +685,11 @@ document.addEventListener("DOMContentLoaded", () => {
       const astJson = isAstPrettyMode
         ? serializeAST(ast, 2)
         : serializeAST(ast);
+      const defaultFileName = isAstPrettyMode ? "ast_pretty.json" : "ast.json";
 
       const fileNameInput = getFileName(
         "ダウンロードするASTファイル名を入力してください:",
-        "ast.json",
+        defaultFileName,
       );
 
       if (fileNameInput === null) {
@@ -750,7 +770,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   });
 
-  baseBackgroundColorInput.addEventListener("input", () => {
+  previewBackgroundColorInput.addEventListener("input", () => {
     updateViewerBackground();
   });
 

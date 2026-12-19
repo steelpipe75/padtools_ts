@@ -107,6 +107,24 @@ summary h2 {
 .output-header h2 {
   margin-bottom: 0;
   padding-bottom: 0;
+  flex-shrink: 0;
+}
+
+.header-controls {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
 }
 
 .option-item {
@@ -192,7 +210,7 @@ textarea {
   min-height: 360px;
   border: 1px solid #ddd;
   border-radius: 4px;
-  margin-bottom: 12px;
+  margin-bottom: 0;
   overflow: hidden;
 }
 
@@ -221,52 +239,14 @@ button .material-symbols-outlined {
   flex-shrink: 0;
 }
 
-.file-operations {
-  margin-top: 0;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  flex-wrap: wrap;
-}
-
-.button-group {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-
-.file-input-group {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 6px;
-  min-width: 0;
-  max-width: 100%;
-}
-
-.file-input-group input[type="file"] {
-  max-width: 100%;
-  min-width: 0;
+.header-actions button {
+  padding: 5px 10px;
   font-size: 13px;
-}
-
-.file-input-group label {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  cursor: pointer;
-  font-weight: bold;
-  font-size: 14px;
   white-space: nowrap;
 }
 
-.svg-operations {
-  margin-top: 12px;
-  display: flex;
-  justify-content: flex-end;
-  flex-wrap: wrap;
-  gap: 8px;
+.header-actions button .material-symbols-outlined {
+  font-size: 18px;
 }
 
 .output-container {
@@ -348,10 +328,33 @@ button .material-symbols-outlined {
   font-size: 20px;
 }
 
+.preview-bg-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
 #checkerboardButton {
   display: inline-flex;
   align-items: center;
   gap: 2px;
+}
+
+#previewBackgroundColorInput {
+  width: 32px;
+  height: 28px;
+  padding: 2px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  background-color: #fff;
+  cursor: pointer;
+}
+
+#previewBackgroundColorInput:disabled {
+  opacity: 0.4;
+  filter: grayscale(100%);
+  cursor: not-allowed;
+  background-color: #e9ecef;
 }
 
 #checkerboardButton .checkerboard-icon-on,
@@ -689,6 +692,15 @@ button .material-symbols-outlined {
     gap: 6px;
   }
 
+  .header-controls {
+    justify-content: flex-start;
+    width: 100%;
+  }
+
+  .header-actions {
+    width: 100%;
+  }
+
   .editor-container {
     height: 40vh;
     min-height: 240px;
@@ -697,24 +709,6 @@ button .material-symbols-outlined {
   .output-container {
     height: 45vh;
     min-height: 280px;
-  }
-
-  .file-operations {
-    flex-direction: column;
-    align-items: stretch;
-  }
-
-  .button-group {
-    width: 100%;
-  }
-
-  .button-group button {
-    flex: 1 1 calc(50% - 4px);
-    min-width: 130px;
-  }
-
-  .svg-operations button {
-    width: 100%;
   }
 
   .viewer-toolbar {
