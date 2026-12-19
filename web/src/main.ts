@@ -168,6 +168,32 @@ document.addEventListener("DOMContentLoaded", () => {
   window.__spdEditor = editor;
   window.__monaco = monaco;
 
+  const errorLineDecorations = editor.createDecorationsCollection();
+
+  const clearErrorLineHighlight = () => {
+    errorLineDecorations.clear();
+  };
+
+  const highlightErrorLine = (lineNo: number, message: string) => {
+    const lineCount = spdModel.getLineCount();
+    const targetLine = Math.min(Math.max(1, lineNo), lineCount);
+    errorLineDecorations.set([
+      {
+        range: new monaco.Range(targetLine, 1, targetLine, 1),
+        options: {
+          isWholeLine: true,
+          className: "error-line-highlight",
+          linesDecorationsClassName: "error-line-gutter",
+          overviewRuler: {
+            color: "#dc3545",
+            position: monaco.editor.OverviewRulerLane.Full,
+          },
+          hoverMessage: { value: message },
+        },
+      },
+    ]);
+  };
+
   // hidden textarea と同期
   if (spdInput) {
     spdInput.value = initialSpdText;
@@ -461,6 +487,7 @@ document.addEventListener("DOMContentLoaded", () => {
       displayModeAstPretty.disabled = false;
       displayModeError.disabled = true;
       errorOutput.style.display = "none";
+      clearErrorLineHighlight();
 
       if (displayModeError.checked) {
         if (lastSuccessfulDisplayMode === "svg") displayModeSvg.checked = true;
@@ -531,6 +558,15 @@ document.addEventListener("DOMContentLoaded", () => {
         lineNo = error.lineNo;
       } else if (error instanceof Error) {
         errorMessage = error.message;
+        if (inputModeAst.checked) {
+          lineNo = getJsonErrorLine(errorMessage, spdText);
+        }
+      }
+
+      if (lineNo !== undefined) {
+        highlightErrorLine(lineNo, errorMessage);
+      } else {
+        clearErrorLineHighlight();
       }
 
       errorOutput.innerHTML = `
@@ -780,6 +816,27 @@ document.addEventListener("DOMContentLoaded", () => {
 
 function getDefaultSpd(): string {
   return defaultSpdContent.trim();
+}
+
+function getJsonErrorLine(message: string, text: string): number | undefined {
+  const lineMatch = message.match(/\bline\s+(\d+)\b/i);
+  if (lineMatch) {
+    const line = Number.parseInt(lineMatch[1], 10);
+    if (!Number.isNaN(line) && line >= 1) {
+      return line;
+    }
+  }
+
+  const posMatch = message.match(/\bposition\s+(\d+)\b/i);
+  if (posMatch) {
+    const pos = Number.parseInt(posMatch[1], 10);
+    if (!Number.isNaN(pos) && pos >= 0) {
+      const clampedPos = Math.min(pos, text.length);
+      return text.slice(0, clampedPos).split(/\r?\n/).length;
+    }
+  }
+
+  return undefined;
 }
 
 function escapeHtml(str: string): string {
