@@ -464,4 +464,33 @@ test.describe("E2E tests for web", () => {
     await expect(fitHeightButton).toHaveAttribute("aria-pressed", "false");
     await expect(zoomLevelInput).toHaveValue("100");
   });
+
+  test("should allow choosing preview background color only when grid is off", async ({
+    page,
+  }) => {
+    const checkerboardButton = page.locator("#checkerboardButton");
+    const previewBgInput = page.locator("#previewBackgroundColorInput");
+    const svgOutput = page.locator("#svgOutput");
+
+    // 初期状態はグリッドONのためカラーピッカーは無効
+    await expect(checkerboardButton).toHaveAttribute("aria-pressed", "true");
+    await expect(previewBgInput).toBeDisabled();
+    await expect(svgOutput).toHaveClass(/show-checkerboard/);
+
+    // グリッドOFFにすると有効になり、選択した背景色が反映される
+    await checkerboardButton.click();
+    await expect(checkerboardButton).toHaveAttribute("aria-pressed", "false");
+    await expect(previewBgInput).toBeEnabled();
+    await expect(svgOutput).not.toHaveClass(/show-checkerboard/);
+
+    await previewBgInput.fill("#123456");
+    await expect(svgOutput).toHaveCSS("background-color", "rgb(18, 52, 86)");
+
+    // 再度グリッドONにすると無効に戻り、市松模様になる
+    await checkerboardButton.click();
+    await expect(checkerboardButton).toHaveAttribute("aria-pressed", "true");
+    await expect(previewBgInput).toBeDisabled();
+    await expect(svgOutput).toHaveClass(/show-checkerboard/);
+    await expect(svgOutput).toHaveCSS("background-color", "rgb(238, 238, 238)");
+  });
 });

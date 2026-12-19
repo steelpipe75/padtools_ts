@@ -97,6 +97,9 @@ document.addEventListener("DOMContentLoaded", () => {
   const checkerboardButton = document.getElementById(
     "checkerboardButton",
   ) as HTMLButtonElement;
+  const previewBackgroundColorInput = document.getElementById(
+    "previewBackgroundColorInput",
+  ) as HTMLInputElement;
 
   type FitMode = "none" | "width" | "height";
   const MIN_ZOOM = 0.05;
@@ -187,10 +190,12 @@ document.addEventListener("DOMContentLoaded", () => {
       svgOutput.classList.add("show-checkerboard");
       svgOutput.style.backgroundColor = "";
       checkerboardButton.classList.add("active");
+      previewBackgroundColorInput.disabled = true;
     } else {
       svgOutput.classList.remove("show-checkerboard");
-      svgOutput.style.backgroundColor = baseBackgroundColorInput.value;
+      svgOutput.style.backgroundColor = previewBackgroundColorInput.value;
       checkerboardButton.classList.remove("active");
+      previewBackgroundColorInput.disabled = false;
     }
     checkerboardButton.setAttribute("aria-pressed", String(showCheckerboard));
   };
@@ -765,7 +770,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   });
 
-  baseBackgroundColorInput.addEventListener("input", () => {
+  previewBackgroundColorInput.addEventListener("input", () => {
     updateViewerBackground();
   });
 

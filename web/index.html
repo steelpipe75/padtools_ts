@@ -176,10 +176,13 @@
                             </button>
                         </div>
                         <div class="toolbar-divider"></div>
-                        <button id="checkerboardButton" type="button" class="active" title="Toggle Checkerboard" aria-pressed="true">
-                            <span class="material-symbols-outlined checkerboard-icon-on" aria-hidden="true">grid_on</span>
-                            <span class="material-symbols-outlined checkerboard-icon-off" aria-hidden="true">grid_off</span>
-                        </button>
+                        <div class="preview-bg-controls">
+                            <button id="checkerboardButton" type="button" class="active" title="Toggle Checkerboard" aria-pressed="true">
+                                <span class="material-symbols-outlined checkerboard-icon-on" aria-hidden="true">grid_on</span>
+                                <span class="material-symbols-outlined checkerboard-icon-off" aria-hidden="true">grid_off</span>
+                            </button>
+                            <input type="color" id="previewBackgroundColorInput" value="#ffffff" title="Preview Background Color (when grid is off)" aria-label="Preview Background Color" disabled>
+                        </div>
                         <div class="toolbar-divider"></div>
                         <button id="fullscreenButton" type="button" title="Fullscreen">
                             <span class="material-symbols-outlined" id="fullscreenIcon">fullscreen</span>

@@ -328,10 +328,33 @@ button .material-symbols-outlined {
   font-size: 20px;
 }
 
+.preview-bg-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
 #checkerboardButton {
   display: inline-flex;
   align-items: center;
   gap: 2px;
+}
+
+#previewBackgroundColorInput {
+  width: 32px;
+  height: 28px;
+  padding: 2px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  background-color: #fff;
+  cursor: pointer;
+}
+
+#previewBackgroundColorInput:disabled {
+  opacity: 0.4;
+  filter: grayscale(100%);
+  cursor: not-allowed;
+  background-color: #e9ecef;
 }
 
 #checkerboardButton .checkerboard-icon-on,
