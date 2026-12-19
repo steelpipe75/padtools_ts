@@ -373,6 +373,9 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   const fileInput = document.getElementById("fileInput") as HTMLInputElement;
+  const uploadButton = document.getElementById(
+    "uploadButton",
+  ) as HTMLButtonElement;
   const downloadButton = document.getElementById(
     "downloadButton",
   ) as HTMLButtonElement;
@@ -580,6 +583,10 @@ document.addEventListener("DOMContentLoaded", () => {
   displayModeAstPretty.addEventListener("change", convertAndRender);
   applyOptionsButton.addEventListener("click", convertAndRender);
 
+  uploadButton.addEventListener("click", () => {
+    fileInput.click();
+  });
+
   fileInput.addEventListener("change", (event) => {
     const file = (event.target as HTMLInputElement).files?.[0];
     if (file) {
@@ -597,6 +604,7 @@ document.addEventListener("DOMContentLoaded", () => {
       };
       reader.readAsText(file);
     }
+    fileInput.value = "";
   });
 
   function triggerDownload(blob: Blob, fileName: string) {
