@@ -214,6 +214,15 @@ textarea {
   overflow: hidden;
 }
 
+.error-line-highlight {
+  background-color: rgba(220, 53, 69, 0.14);
+}
+
+.error-line-gutter {
+  border-left: 3px solid #dc3545;
+  margin-left: 3px;
+}
+
 button {
   background-color: #007bff;
   color: white;

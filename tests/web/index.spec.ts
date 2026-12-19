@@ -66,6 +66,69 @@ test.describe("E2E tests for web", () => {
     await expect(page.locator("#errorOutput")).toContainText("Error");
   });
 
+  test("should highlight error line in editor and clear it when fixed", async ({
+    page,
+  }) => {
+    // 2行目に構文エラーがある SPD を入力
+    await setMonacoValue(page, ":terminal start\n:unknown\n:terminal end");
+
+    await expect(page.locator("#errorOutput .error-message")).toBeVisible();
+    await expect(page.locator("#errorOutput")).toContainText("Line: 2");
+
+    // エディタ上で2行目にエラーハイライトのデコレーションが付与されていることを確認
+    const highlightedLines = await page.evaluate(() => {
+      const editor = (window as any).__spdEditor;
+      const model = editor?.getModel();
+      if (!model) return [];
+      return model
+        .getAllDecorations()
+        .filter((d: any) => d.options?.className === "error-line-highlight")
+        .map((d: any) => d.range.startLineNumber);
+    });
+    expect(highlightedLines).toEqual([2]);
+
+    await expect(page.locator(".error-line-highlight")).toHaveCount(1);
+    await expect(page.locator(".error-line-gutter")).toHaveCount(1);
+
+    // 正常な SPD に修正するとハイライトが解除されることを確認
+    await setMonacoValue(page, ":terminal start\n:terminal end");
+    await expect(page.locator("#svgOutput svg")).toBeVisible();
+    await expect(page.locator(".error-line-highlight")).toHaveCount(0);
+    await expect(page.locator(".error-line-gutter")).toHaveCount(0);
+  });
+
+  test("should highlight error line for invalid JSON in AST input mode", async ({
+    page,
+  }) => {
+    await page.check("#inputModeAst");
+    await setMonacoValue(page, '{\n  "type": "nodeList",\n  invalid\n}');
+
+    await expect(page.locator("#errorOutput .error-message")).toBeVisible();
+    await expect(page.locator("#errorOutput")).toContainText("Line: 3");
+
+    const highlightedLines = await page.evaluate(() => {
+      const editor = (window as any).__spdEditor;
+      const model = editor?.getModel();
+      if (!model) return [];
+      return model
+        .getAllDecorations()
+        .filter((d: any) => d.options?.className === "error-line-highlight")
+        .map((d: any) => d.range.startLineNumber);
+    });
+    expect(highlightedLines).toEqual([3]);
+
+    // 正常な JSON に修正するとハイライトが解除される
+    await setMonacoValue(
+      page,
+      JSON.stringify({
+        type: "nodeList",
+        children: [{ type: "terminal", text: "AST OK" }],
+      }),
+    );
+    await expect(page.locator("#svgOutput svg")).toBeVisible();
+    await expect(page.locator(".error-line-highlight")).toHaveCount(0);
+  });
+
   test("should download SPD file", async ({ page }) => {
     // プロンプトのダイアログハンドラを設定
     page.on("dialog", (dialog) => dialog.accept("test_download.spd"));
