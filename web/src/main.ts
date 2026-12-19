@@ -382,6 +382,9 @@ document.addEventListener("DOMContentLoaded", () => {
   const downloadAstButton = document.getElementById(
     "downloadAstButton",
   ) as HTMLButtonElement;
+  const downloadAstButtonLabel = document.getElementById(
+    "downloadAstButtonLabel",
+  ) as HTMLSpanElement;
   const downloadSvgButton = document.getElementById(
     "downloadSvgButton",
   ) as HTMLButtonElement;
@@ -493,6 +496,9 @@ document.addEventListener("DOMContentLoaded", () => {
         astOutput.style.display = "block";
         downloadSvgButton.style.display = "none";
         downloadAstButton.style.display = "inline-flex";
+        downloadAstButtonLabel.textContent = isAstPrettyMode
+          ? "Download AST (pretty)"
+          : "Download AST";
 
         const indent = isAstPrettyMode ? 2 : undefined;
         astOutput.value = serializeAST(ast, indent);
@@ -674,10 +680,11 @@ document.addEventListener("DOMContentLoaded", () => {
       const astJson = isAstPrettyMode
         ? serializeAST(ast, 2)
         : serializeAST(ast);
+      const defaultFileName = isAstPrettyMode ? "ast_pretty.json" : "ast.json";
 
       const fileNameInput = getFileName(
         "ダウンロードするASTファイル名を入力してください:",
-        "ast.json",
+        defaultFileName,
       );
 
       if (fileNameInput === null) {

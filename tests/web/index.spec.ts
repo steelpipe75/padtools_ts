@@ -219,9 +219,16 @@ test.describe("E2E tests for web", () => {
     await page.check("#displayModeAst");
     // ボタンが安定するのを待つ
     await expect(page.locator("#downloadAstButton")).toBeVisible();
+    await expect(page.locator("#downloadAstButtonLabel")).toHaveText(
+      "Download AST",
+    );
 
     const expectedFileName = "test_ast.json";
-    page.on("dialog", (dialog) => dialog.accept(expectedFileName));
+    let capturedDefaultName = "";
+    page.on("dialog", (dialog) => {
+      capturedDefaultName = dialog.defaultValue();
+      dialog.accept(expectedFileName);
+    });
 
     // ダウンロードイベントの待機とクリックを並列実行
     const [download] = await Promise.all([
@@ -229,6 +236,7 @@ test.describe("E2E tests for web", () => {
       page.locator("#downloadAstButton").click(),
     ]);
 
+    expect(capturedDefaultName).toBe("ast.json");
     expect(download.suggestedFilename()).toBe(expectedFileName);
 
     const stream = await download.createReadStream();
@@ -243,6 +251,43 @@ test.describe("E2E tests for web", () => {
 
     expect(downloadedAst.type).toBe("nodeList");
     expect(downloadedAst.children[0].text).toBe("start");
+  });
+
+  test("should update AST download button label and default filename for pretty mode", async ({
+    page,
+  }) => {
+    await setMonacoValue(page, ":terminal start\n:terminal end");
+
+    await page.check("#displayModeAstPretty");
+    await expect(page.locator("#downloadAstButton")).toBeVisible();
+    await expect(page.locator("#downloadAstButtonLabel")).toHaveText(
+      "Download AST (pretty)",
+    );
+
+    let capturedDefaultName = "";
+    page.on("dialog", (dialog) => {
+      capturedDefaultName = dialog.defaultValue();
+      dialog.accept(dialog.defaultValue());
+    });
+
+    const [download] = await Promise.all([
+      page.waitForEvent("download"),
+      page.locator("#downloadAstButton").click(),
+    ]);
+
+    expect(capturedDefaultName).toBe("ast_pretty.json");
+    expect(download.suggestedFilename()).toBe("ast_pretty.json");
+
+    const stream = await download.createReadStream();
+    if (!stream) {
+      throw new Error("Could not create read stream for pretty AST download");
+    }
+    const chunks = [];
+    for await (const chunk of stream) {
+      chunks.push(chunk);
+    }
+    const downloadedText = Buffer.concat(chunks).toString("utf-8");
+    expect(downloadedText).toContain('\n  "type": "nodeList"');
   });
 
   test("should render from AST input when checkbox is checked", async ({
